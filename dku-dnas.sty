@@ -1,0 +1,59 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dku-dnas}[2026/12/19 DKU DNAS blank Signature Work template]
+% Local formatting for main.tex. This package is independent of other projects.
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{fontspec}
+\setmainfont{Times New Roman}
+% The unmodified DKU title and approval pages explicitly select the sans family.
+% Map all text families to the same Times New Roman faces.
+\renewcommand{\sfdefault}{\rmdefault}
+\renewcommand{\ttdefault}{\rmdefault}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{graphicx,booktabs,longtable,array,xcolor,ifthen}
+\RequirePackage{parskip,setspace}
+\RequirePackage{caption}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=period,margin=0pt}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{xurl}
+\RequirePackage[unicode,hidelinks,bookmarksopen,bookmarksnumbered]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{2}
+
+% Match the official double-rule chapter design with standard report hooks.
+% This keeps the project usable on TeX Live installations without titlesec.
+\newcommand{\dkuheading}[1]{%
+  \hrule height .55pt\nobreak\vskip 9pt
+  {\linespread{1}\sffamily\bfseries\huge\raggedright
+   \MakeUppercase{#1}\par}%
+  \nobreak\vskip 8pt\hrule height .55pt\nobreak\vskip 19pt}
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent\z@\parskip\z@
+   \ifnum\c@secnumdepth>\m@ne
+     {\sffamily\bfseries\Large\@chapapp\space\thechapter\par}%
+     \nobreak\vskip 10pt
+   \fi
+   \dkuheading{#1}}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\parskip\z@\dkuheading{#1}}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.5ex plus -.5ex minus -.2ex}{.65ex plus .2ex}%
+  {\normalfont\sffamily\Large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2ex plus -.5ex minus -.2ex}{.45ex plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\raggedright}}
+\newcommand{\frontchapter}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\renewcommand{\bibname}{References}
+\renewcommand{\bibsection}{\frontchapter{\bibname}}
+\renewcommand{\bibfont}{\normalfont\normalsize\raggedright}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi: #1}}}
+\setlength{\bibsep}{2pt}
+\endinput

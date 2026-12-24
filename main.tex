@@ -1,0 +1,321 @@
+% !TeX program = xelatex
+% Duke Kunshan University | DNAS scholarly Signature Work
+% Standalone adaptation of the 18 August 2026 LaTeX template.
+% https://signature-work.dukekunshan.edu.cn/signature-work-product-templates/
+% Use build.cmd or latexmk -xelatex main.tex. See README.md for dependencies.
+% The complete folder uses dku-dnas.sty and references.bib. Copying this file
+% alone uses the embedded default formatting and sample references instead.
+% Replace the fields below and every \placeholder{...} in the document body.
+% Keep the curriculum page, title-page wording and required chapter structure.
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ---------- Title page and PDF metadata ----------
+% Use \\ for a manual title break. Keep the longest line first, up to three lines.
+\newcommand{\thetitle}{[Signature Work Title]}
+\newcommand{\authorname}{[Student Full Name]}
+\newcommand{\submissiondate}{[Month Day, Year]}
+\newcommand{\mentor}{[Mentor Full Name]}
+\newcommand{\mentoracademicunit}{[Mentor Academic Unit]}
+% Leave both co-mentor fields empty, as in \newcommand{\comentor}{}, to omit this row.
+\newcommand{\comentor}{[Co-Mentor Full Name]}
+\newcommand{\comentoracademicunit}{[Co-Mentor Academic Unit]}
+\newcommand{\fivekeywords}{[Keyword 1], [Keyword 2], [Keyword 3], [Keyword 4], [Keyword 5]}
+
+% ---------- Formatting ----------
+\makeatletter
+\newif\ifdkustyle
+\IfFileExists{./dku-dnas.sty}{\dkustyletrue}{\dkustylefalse}
+\ifdkustyle
+  \usepackage{dku-dnas}
+\else
+% Standalone fallback. When the style file is present, edit that file instead.
+\RequirePackage[a4paper,margin=1in]{geometry}
+\RequirePackage{iftex}
+\RequireXeTeX
+\RequirePackage{fontspec}
+\setmainfont{Times New Roman}
+% The unmodified DKU title and approval pages explicitly select the sans family.
+% Map all text families to the same Times New Roman faces.
+\renewcommand{\sfdefault}{\rmdefault}
+\renewcommand{\ttdefault}{\rmdefault}
+\RequirePackage{amsmath,amsthm}
+\RequirePackage{graphicx,booktabs,longtable,array,xcolor,ifthen}
+\RequirePackage{parskip,setspace}
+\RequirePackage{caption}
+\captionsetup{font=normalsize,labelfont=bf,labelsep=period,margin=0pt}
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage{xurl}
+\RequirePackage[unicode,hidelinks,bookmarksopen,bookmarksnumbered]{hyperref}
+\RequirePackage{bookmark}
+\urlstyle{same}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{2}
+
+% Match the official double-rule chapter design with standard report hooks.
+% This keeps the project usable on TeX Live installations without titlesec.
+\newcommand{\dkuheading}[1]{%
+  \hrule height .55pt\nobreak\vskip 9pt
+  {\linespread{1}\sffamily\bfseries\huge\raggedright
+   \MakeUppercase{#1}\par}%
+  \nobreak\vskip 8pt\hrule height .55pt\nobreak\vskip 19pt}
+\renewcommand{\@makechapterhead}[1]{%
+  {\parindent\z@\parskip\z@
+   \ifnum\c@secnumdepth>\m@ne
+     {\sffamily\bfseries\Large\@chapapp\space\thechapter\par}%
+     \nobreak\vskip 10pt
+   \fi
+   \dkuheading{#1}}}
+\renewcommand{\@makeschapterhead}[1]{%
+  {\parindent\z@\parskip\z@\dkuheading{#1}}}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-2.5ex plus -.5ex minus -.2ex}{.65ex plus .2ex}%
+  {\normalfont\sffamily\Large\bfseries\raggedright}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-2ex plus -.5ex minus -.2ex}{.45ex plus .2ex}%
+  {\normalfont\sffamily\large\bfseries\raggedright}}
+\newcommand{\frontchapter}[1]{%
+  \chapter*{#1}\addcontentsline{toc}{chapter}{#1}}
+\renewcommand{\bibname}{References}
+\renewcommand{\bibsection}{\frontchapter{\bibname}}
+\renewcommand{\bibfont}{\normalfont\normalsize\raggedright}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{doi: #1}}}
+\setlength{\bibsep}{2pt}
+\fi
+\makeatother
+\newcommand{\placeholder}[1]{\textit{[#1]}}
+% Convert printed line breaks to spaces in the PDF title.
+\pdfstringdefDisableCommands{\let\\\space}
+\hypersetup{
+  pdftitle={\thetitle},
+  pdfauthor={\authorname},
+  pdfsubject={Signature Work, Duke Kunshan University},
+  pdfkeywords={\fivekeywords}
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+% ---------- Required DKU curriculum and title pages ----------
+\thispagestyle{empty}
+
+% About Majors at DKU
+Background:  Duke Kunshan University (DKU) is an interdisciplinary institution that grants dual undergraduate degrees, an MOE Chinese degree and a degree from Duke University in Durham, United States. The principal structure of DKU majors is robustly interdisciplinary. No student confines their study to a single discipline (for example, biology or economics). Instead, all students engage in broad inquiry related to a subject or question (for example, political economy or global health) and take a wide variety of courses related to that area (for example, in public policy, history, ethics, or economics). As a result, our graduates are prepared to engage in a wide variety of inquiries using multiple methodologies to address complex issues that require interdisciplinary approaches.  
+
+This has implications for our vision and expectations of undergraduate theses and design projects, which reflect this broad interdisciplinary training. At DKU, every student completes a two-year project known as signature work which consists of multiple interconnected parts including thematic courses, experiential learning, capstones, and a final product. It seeks to integrate students’ interdisciplinary educational experience and culminates in the creation of a product in a scholarly, creative, or applied nature in lieu of an undergraduate thesis or design required by JED. Because DKU encourages students to cultivate their independence and creativity as one of its institutional student learning outcomes, the student-led signature work projects often reflect students’ own particular interdisciplinary interests and training.  In addition, signature work has an intensive emphasis on problem-solving and skill-development which is much needed for any interdisciplinary inquiry; thus, students’ final products are evidence of transferrable skills that students have acquired and demonstrated through the 2-year program, rather than content knowledge narrowly defined by disciplinary training. 
+ 
+In sum, while the Chinese major declared with any given student might be construed narrowly, the experience of our students is much broader—and intentionally so.  This is a distinctive feature of our curriculum, and this distinctiveness results in broadly interdisciplinary submissions from our graduates’ submitting theses or design projects. We have designed this to prepare our students for a wide variety of graduate programs in China and the West, where interdisciplinary training is a competitive advantage.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+%% DO NOT CHANGE DIRECTLY THE CONTENTS OF THE TITLE PAGE.
+%% TO CUSTOMIZE THE TITLE PAGE CHANGE THE DEFINITIONS OF THE COMMANDS
+%% \authorname, \thetitle, \submissiondate
+%% \mentor, \mentoracademicunit
+%% \comentor, \comentoracademicunit
+
+\begin{titlepage}
+
+\vspace*{\bigskipamount}
+
+\begin{center}
+{\sffamily\LARGE\bfseries\MakeUppercase\thetitle\par}
+
+\bigskip
+
+by
+
+\bigskip
+
+{\Large \authorname}
+
+\bigskip
+
+Signature Work Product, in partial fulfillment of the \\
+Duke Kunshan University Undergraduate Degree Program
+
+\bigskip
+
+\emph{\submissiondate}
+
+\bigskip
+
+Signature Work Program \\
+Duke Kunshan University
+
+\end{center}
+
+\vfill
+
+\textbf{\textsf{APPROVALS}}
+
+\vspace{3em}\hrule\par
+Mentor: \mentor, \mentoracademicunit
+
+\ifthenelse{\equal{\comentor}{}}{}{
+\vspace{3em}\hrule\par
+Co-Mentor: \comentor, \comentoracademicunit
+}
+
+\end{titlepage}
+% ---------- Front matter ----------
+\clearpage
+\pagenumbering{roman}
+\hypersetup{pageanchor=true}
+\setcounter{tocdepth}{0}
+\tableofcontents
+\doublespacing
+
+\frontchapter{Abstract}
+% 150--200 words in English. Edit the five keywords near the top of this file.
+\placeholder{Research problem and purpose}
+\placeholder{Approach and materials}
+\placeholder{Principal findings}
+\placeholder{Main conclusion and implications}
+
+\medskip
+\noindent\textbf{Keywords}\quad \fivekeywords
+
+\frontchapter{Acknowledgements}
+% Omit individual titles. Include sponsors and grant numbers when applicable.
+\placeholder{Contributors and their roles}
+
+\placeholder{Institutional support, funding and required acknowledgements}
+
+% Remove the corresponding list if the paper has no figures or no tables.
+\clearpage
+\setcounter{tocdepth}{1}
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Figures}
+\listoffigures
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{List of Tables}
+\listoftables
+
+% ---------- Research paper ----------
+% Target 25--30 pages for the completed scholarly paper.
+\clearpage
+\pagenumbering{arabic}
+
+\chapter{Introduction}\label{ch:introduction}
+\placeholder{Research problem and motivation}
+
+\section{Background and Related Work}
+\placeholder{Relevant literature and context}~\cite{source1,source2}
+
+\placeholder{Unresolved question and significance of the work}
+
+\section{Research Questions and Scope}
+\placeholder{Purpose, research questions or hypotheses}
+
+\placeholder{Scope, limitations and intended contribution}
+
+% For team projects, include a clear statement of your own contribution.
+% \section{Individual Contribution}
+% \placeholder{My responsibilities and contributions to the larger project}
+
+\chapter{Material and Methods}\label{ch:methods}
+\section{Materials}
+\placeholder{Materials, data sources, sampling criteria and equipment}
+
+\section{Research Design}
+\placeholder{Study design, assumptions, comparison groups and procedures}
+
+\section{Analysis}
+\placeholder{Analytical methods, evaluation criteria and uncertainty}
+
+\placeholder{Details needed for replication and applicable research approvals}
+
+\chapter{Results}\label{ch:results}
+\section{[First Result]}
+\placeholder{Finding and interpretation of Figure~\ref{fig:placeholder}}
+
+\begin{figure}[htbp]
+  \centering
+  % Replace the framed box with \includegraphics[width=\linewidth]{your-file}.
+  \fbox{\parbox[c][3.4cm][c]{0.92\linewidth}{\centering\placeholder{Figure}}}
+  \caption{\placeholder{Figure caption}}
+  \label{fig:placeholder}
+\end{figure}
+
+\section{[Second Result]}
+\placeholder{Finding and interpretation of Table~\ref{tab:placeholder}}
+
+\begin{table}[htbp]
+  \centering
+  \renewcommand{\arraystretch}{1.22}
+  \begin{tabular*}{0.94\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+    \toprule
+    \placeholder{Category} & \placeholder{Measure 1} & \placeholder{Measure 2}\\
+    \midrule
+    \placeholder{Row 1} & \placeholder{Value} & \placeholder{Value}\\
+    \placeholder{Row 2} & \placeholder{Value} & \placeholder{Value}\\
+    \bottomrule
+  \end{tabular*}
+  \caption{\placeholder{Table caption, units and sample size}}
+  \label{tab:placeholder}
+\end{table}
+
+\chapter{Discussion}\label{ch:discussion}
+\section{Interpretation}
+\placeholder{How the results address the research questions}
+
+\placeholder{Relationship to prior work and alternative explanations}
+
+\section{Limitations and Implications}
+\placeholder{Limitations and sources of uncertainty}
+
+\placeholder{Implications for research or practice}
+
+\chapter{Conclusions}\label{ch:conclusions}
+\placeholder{Answer to the central research question}
+
+\placeholder{Main contribution, supporting evidence and future directions}
+
+% ---------- References ----------
+% Edit references.bib when working in the full folder.
+\IfFileExists{./references.bib}{%
+  \bibliographystyle{unsrtnat}
+  \bibliography{references}
+}{%
+% Standalone fallback for a copy of main.tex without the bibliography file.
+\begin{thebibliography}{9}
+  \bibitem{source1}
+  \placeholder{Author names}. \placeholder{Article title}.
+  \placeholder{Journal name}, \placeholder{Volume and issue},
+  \placeholder{Pages}, \placeholder{Year}. \placeholder{DOI or URL}.
+
+  \bibitem{source2}
+  \placeholder{Author names}. \placeholder{Book title}.
+  \placeholder{Publisher}, \placeholder{Year}. \placeholder{DOI or URL}.
+\end{thebibliography}
+}
+
+% ---------- Personal narrative ----------
+% Write 1,000--2,000 words. Confirm all course identifiers and names.
+\frontchapter{Signature Work Narrative}
+\section*{Thematic Courses}
+\placeholder{Thematic course 1 and its contribution to the project}
+
+\placeholder{Thematic course 2 and its contribution to the project}
+
+\placeholder{Thematic course 3 and its contribution to the project}
+
+\section*{Capstone Courses}
+\placeholder{Capstone outcomes and how they shaped the project}
+
+\section*{Reflection and Future Goals}
+\placeholder{Personal experience, challenges and lessons learned}
+
+\placeholder{Preparation for future study or professional goals}
+
+% ---------- Optional appendices ----------
+% Delete this appendix block if unused.
+\appendix
+\chapter{[Appendix Title]}\label{app:supplement}
+\placeholder{Supplementary material referenced in the paper}
+
+\end{document}
